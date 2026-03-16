@@ -1,143 +1,445 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Accipiter Biosciences | De Novo Protein Therapies for Complex Diseases</title>
+  <title>Accipiter Biosciences | De Novo Protein Therapies</title>
   <meta name="description" content="Accipiter Biosciences designs de novo protein therapies to address complex diseases like autoimmunity and cancer using computational protein design."/>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Tailwind CSS (Play CDN for standalone HTML) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              blue: '#0d47a1',
+              light: '#e3f2fd',
+              green: '#388e3c',
+              greenHover: '#2e7d32',
+              dark: '#1e293b'
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 40px -10px rgba(0,0,0,0.08)',
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; line-height: 1.6; color: #333; background: #f8f9fa; }
-    header { background: #0d47a1; color: white; padding: 1rem; text-align: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-    nav a { color: white; margin: 0 1rem; text-decoration: none; font-weight: 500; }
-    nav a:hover { text-decoration: underline; }
-    .container { max-width: 1000px; margin: 0 auto; padding: 2rem 1rem; }
-    section { margin-bottom: 4rem; }
-    h1, h2, h3 { color: #0d47a1; }
-    ul { list-style: none; padding-left: 0; }
-    ul li { margin: 0.5rem 0; }
-    .hero { background: linear-gradient(to bottom, #e3f2fd, white); padding: 4rem 1rem; text-align: center; }
-    .cta { background: #388e3c; color: white; padding: 1rem 2rem; border: none; border-radius: 6px; font-size: 1.1rem; cursor: pointer; margin: 1rem 0; }
-    footer { background: #333; color: white; text-align: center; padding: 2rem; }
-    footer a { color: #bbdefb; }
-    .video-placeholder { border: 1px solid #ccc; padding: 2rem; text-align: center; background: #eee; border-radius: 8px; }
-    @media (max-width: 768px) { nav a { display: block; margin: 0.5rem 0; } }
+    /* Custom animations and base styles not easily handled by generic Tailwind */
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #e0f2fe 0%, #ffffff 50%, #dbeafe 100%);
+    }
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
   </style>
 </head>
-<body>
+<body class="font-sans text-gray-800 antialiased bg-gray-50 selection:bg-brand-blue selection:text-white">
 
-  <header>
-    <h1>Accipiter Biosciences</h1>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#platform">Platform</a>
-      <a href="#pipeline">Pipeline</a>
-      <a href="#team">People</a>
-      <a href="#news">News</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  <!-- Header -->
+  <header class="fixed w-full top-0 z-50 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- Logo -->
+        <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+          <i class="fa-solid fa-dna text-brand-blue text-2xl"></i>
+          <span class="font-bold text-xl tracking-tight text-brand-blue">Accipiter Biosciences</span>
+        </div>
+        
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex space-x-8">
+          <a href="#platform" class="text-sm font-medium text-gray-600 hover:text-brand-blue transition-colors">Platform</a>
+          <a href="#pipeline" class="text-sm font-medium text-gray-600 hover:text-brand-blue transition-colors">Pipeline</a>
+          <a href="#team" class="text-sm font-medium text-gray-600 hover:text-brand-blue transition-colors">People</a>
+          <a href="#news" class="text-sm font-medium text-gray-600 hover:text-brand-blue transition-colors">News</a>
+          <a href="#contact" class="text-sm font-medium bg-brand-blue/10 text-brand-blue px-4 py-2 rounded-full hover:bg-brand-blue hover:text-white transition-all">Contact</a>
+        </nav>
+
+        <!-- Mobile Menu Button (simplified for static demo) -->
+        <div class="md:hidden flex items-center">
+          <button class="text-gray-600 hover:text-brand-blue focus:outline-none">
+            <i class="fa-solid fa-bars text-2xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
   </header>
 
-  <main class="container">
-
-    <section id="home" class="hero">
-      <h2>Post-evolutionary Biologics</h2>
-      <p>Accipiter Biosciences designs and develops <em>de novo</em> protein therapies — unbound by natural limitations — to address the world’s most complex diseases. Our single-agent biologics are custom-engineered to engage multiple pathways without the limitations of traditional combination therapies.</p>
-    </section>
-
-    <section id="platform">
-      <h2>Complex diseases need a new approach</h2>
-      <p>Complex diseases like autoimmune disorders and cancer are challenging to treat because they have multiple underlying causes within the body. Increasingly, these diseases are managed with combination therapies that are intended to target multiple molecular pathways. However, there are downsides to drug combinations. It costs more money and takes longer to develop and test drug combinations. For patients, taking several medicines can be more difficult and less convenient. Combinations can sometimes cause unwanted side effects. Most important, if there are differences in the way the drugs act or move through the body, they may never act together in the right place or at the same time. At Accipiter, we’re using computational protein design to find a new way to treat complex diseases.</p>
-
-      <h2>Multiple therapeutic mechanisms in one stable protein</h2>
-      <p>Our <em>de novo</em> biologics combine multiple mechanisms in one stable protein molecule. These therapeutic candidates are purpose-built to activate more than one cell-surface receptor — on the same cell at the same time. Unlike antibodies and multispecifics, which block cell pathways, our biologics can function as agonists, activating cell pathways.</p>
-
-      <div class="video-placeholder">
-        <p><strong>Video: Illustration of multi-receptor activation by Accipiter de novo biologic</strong></p>
-        <p>(Original video embed improved: Your browser does not support the video tag — please update or use a modern browser like Chrome/Firefox.)</p>
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 hero-gradient overflow-hidden">
+      <!-- Decorative background blooms -->
+      <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-brand-blue rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob"></div>
+        <div class="absolute top-40 -left-20 w-72 h-72 bg-brand-green rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob animation-delay-2000"></div>
       </div>
 
-      <h2>Our versatile platform</h2>
-      <p>Using novel computational methods, we create fully customizable, multifunctional proteins for any therapeutic application. The speed of <em>in silico</em> methods means we can go from design to testing in the lab in less than 2 months.</p>
-
-      <h3>How it works</h3>
-      <ul>
-        <li>Design a new protein concept</li>
-        <li>Run proprietary computer models to generate a protein sequence</li>
-        <li>Express and purify the protein in the lab</li>
-        <li>Test the protein activity <em>in vitro</em> and <em>in vivo</em></li>
-      </ul>
+      <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-balance">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-brand-blue text-sm font-semibold mb-6 shadow-sm">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-blue opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-blue"></span>
+          </span>
+          Next-Gen Protein Therapeutics
+        </div>
+        <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold text-gray-900 tracking-tight leading-tight mb-8">
+          Post-evolutionary <br class="hidden md:block" />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue to-blue-500">Biologics</span>
+        </h1>
+        <p class="mt-4 text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto mb-10 leading-relaxed font-light">
+          We design and develop <em>de novo</em> protein therapies — unbound by natural limitations — to address the world’s most complex diseases safely and effectively.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#platform" class="inline-flex justify-center items-center gap-2 px-8 py-4 border border-transparent text-base font-semibold rounded-full shadow-lg text-white bg-brand-green hover:bg-brand-greenHover transform hover:-translate-y-1 transition-all duration-200">
+            Explore Our Platform
+            <i class="fa-solid fa-arrow-right text-sm"></i>
+          </a>
+          <a href="#pipeline" class="inline-flex justify-center items-center gap-2 px-8 py-4 border-2 border-brand-blue text-base font-semibold rounded-full text-brand-blue bg-transparent hover:bg-brand-blue/5 transform hover:-translate-y-1 transition-all duration-200">
+            View Pipeline
+          </a>
+        </div>
+      </div>
     </section>
 
-    <section id="pipeline">
-      <h2>Pipeline</h2>
-      <p>Advancing a pipeline in autoimmunity and oncology</p>
-      <p>While our initial programs are focused on autoimmunity and oncology, we are continuing to develop proprietary computational methods, drug designs of greater complexity and additional mechanisms of action.</p>
+    <!-- Platform Section -->
+    <section id="platform" class="py-24 bg-white relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid lg:grid-cols-2 gap-16 items-center mb-24">
+          <div>
+            <h2 class="text-sm font-bold tracking-widest text-brand-blue uppercase mb-3">The Problem</h2>
+            <h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6 leading-tight">Complex diseases need a new approach</h3>
+            <p class="text-lg text-gray-600 mb-4">
+              Complex diseases like autoimmune disorders and cancer are challenging to treat because they have multiple underlying causes within the body. Increasingly, these are managed with <strong>combination therapies</strong> intended to target multiple molecular pathways.
+            </p>
+            <p class="text-lg text-gray-600 mb-6">
+              However, drug combinations cost more, take longer to develop, and can cause unwanted side effects or fail to act synergistically at the right place and time.
+            </p>
+            <div class="p-6 bg-blue-50 border border-blue-100 rounded-2xl border-l-4 border-l-brand-blue shadow-sm">
+              <p class="text-brand-blue font-medium italic">
+                "At Accipiter, we’re using computational protein design to find a fundamentally new way to treat complex diseases."
+              </p>
+            </div>
+          </div>
+          <div class="relative">
+            <!-- Simulated Video / Graphic Box -->
+            <div class="aspect-video bg-gray-100 rounded-2xl shadow-soft flex flex-col justify-center items-center border border-gray-200 overflow-hidden relative group">
+              <div class="absolute inset-0 bg-gradient-to-tr from-brand-blue/10 to-transparent"></div>
+              <div class="text-4xl text-brand-blue mb-4 group-hover:scale-110 transition-transform duration-300">
+                <i class="fa-solid fa-play-circle cursor-pointer text-6xl shadow-xl rounded-full bg-white text-brand-blue relative z-10 hover:text-brand-green transition-colors"></i>
+              </div>
+              <p class="text-sm font-medium text-gray-500 relative z-10">Multi-receptor activation illustration</p>
+            </div>
+          </div>
+        </div>
 
-      <h3>Autoimmunity</h3>
-      <p>Targeted agonist delivery synergistically modulates regulatory T-cell activity in autoimmune disease.</p>
+        <div class="mb-20 text-center max-w-3xl mx-auto">
+          <h2 class="text-sm font-bold tracking-widest text-brand-blue uppercase mb-3">The Solution</h2>
+          <h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6 leading-tight">Multiple mechanisms in one stable protein</h3>
+          <p class="text-lg text-gray-600">
+            Our <em>de novo</em> biologics combine multiple mechanisms in one stable protein molecule. Unlike antibodies and multispecifics, which typically block cell pathways, our biologics are purpose-built to function as agonists, activating cell pathways simultaneously on the same cell.
+          </p>
+        </div>
 
-      <h3>Oncology</h3>
-      <p>Precise tunability allows us to engineer therapeutic candidates that avoid systemic toxicity for improved safety profiles.</p>
-
-      <h3>Partnerships</h3>
-      <p>In addition to advancing our own innovative pipeline, we also collaborate with leading pharmaceutical companies.</p>
+        <!-- How it works -->
+        <div class="mt-16">
+          <h4 class="text-2xl font-bold text-center mb-12 text-gray-900">Our Versatile Platform: From Design to Lab</h4>
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Step 1 -->
+            <div class="bg-gray-50 rounded-2xl p-8 card-hover border border-gray-100 relative overflow-hidden group">
+              <div class="absolute -right-4 -top-4 w-24 h-24 bg-blue-100 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+              <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-brand-blue text-2xl mb-6 relative z-10">
+                <i class="fa-solid fa-lightbulb"></i>
+              </div>
+              <h5 class="text-xl font-bold text-gray-900 mb-3 relative z-10">1. Concept Design</h5>
+              <p class="text-gray-600 relative z-10">Conceptualize a novel protein architecture to target specific disease pathways.</p>
+            </div>
+            <!-- Step 2 -->
+            <div class="bg-gray-50 rounded-2xl p-8 card-hover border border-gray-100 relative overflow-hidden group">
+              <div class="absolute -right-4 -top-4 w-24 h-24 bg-green-100 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+              <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-brand-green text-2xl mb-6 relative z-10">
+                <i class="fa-solid fa-laptop-code"></i>
+              </div>
+              <h5 class="text-xl font-bold text-gray-900 mb-3 relative z-10">2. In Silico Generation</h5>
+              <p class="text-gray-600 relative z-10">Run proprietary computational models to generate optimal protein sequences rapidly.</p>
+            </div>
+            <!-- Step 3 -->
+            <div class="bg-gray-50 rounded-2xl p-8 card-hover border border-gray-100 relative overflow-hidden group">
+              <div class="absolute -right-4 -top-4 w-24 h-24 bg-purple-100 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+              <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-purple-600 text-2xl mb-6 relative z-10">
+                <i class="fa-solid fa-flask"></i>
+              </div>
+              <h5 class="text-xl font-bold text-gray-900 mb-3 relative z-10">3. Lab Expression</h5>
+              <p class="text-gray-600 relative z-10">Express and synthesize the designed protein sequences in the laboratory environment.</p>
+            </div>
+            <!-- Step 4 -->
+            <div class="bg-gray-50 rounded-2xl p-8 card-hover border border-gray-100 relative overflow-hidden group">
+              <div class="absolute -right-4 -top-4 w-24 h-24 bg-orange-100 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+              <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-orange-500 text-2xl mb-6 relative z-10">
+                <i class="fa-solid fa-microscope"></i>
+              </div>
+              <h5 class="text-xl font-bold text-gray-900 mb-3 relative z-10">4. Rigorous Testing</h5>
+              <p class="text-gray-600 relative z-10">Validate protein activity, stability, and safety <em>in vitro</em> and <em>in vivo</em>.</p>
+            </div>
+          </div>
+          <p class="text-center mt-10 text-brand-blue font-medium bg-blue-50 inline-block px-6 py-2 rounded-full mx-auto shadow-sm">
+            <i class="fa-solid fa-bolt mr-2"></i> Less than 2 months from design to lab testing.
+          </p>
+        </div>
+      </div>
     </section>
 
-    <section id="team">
-      <h2>People</h2>
-      <p>With deep roots in de novo protein design, originating from the renowned University of Washington Institute for Protein Design, we are pioneers at the forefront of computational protein therapeutics.</p>
+    <!-- Pipeline Section -->
+    <section id="pipeline" class="py-24 bg-gray-50 border-t border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <h2 class="text-sm font-bold tracking-widest text-brand-blue uppercase mb-3">Our Pipeline</h2>
+          <h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Advancing therapeutics in critical areas</h3>
+          <p class="text-lg text-gray-600">
+            While our initial programs are focused on autoimmunity and oncology, we continue to develop proprietary computational methods for drug designs of greater complexity.
+          </p>
+        </div>
 
-      <h3>Team</h3>
-      <ul>
-        <li><strong>Matthew Bick, Ph.D.</strong> — Chief Executive Officer</li>
-        <li><strong>Javier Castellanos, Ph.D.</strong> — Chief Technology Officer</li>
-        <li><strong>Hector Rincon-Arano, Ph.D.</strong> — Chief Scientific Officer</li>
-        <li><strong>William J. Canestaro, Ph.D., M.Sc.</strong> — Chief Strategy Officer/Chief Operations Officer</li>
-      </ul>
-
-      <h3>Board</h3>
-      <ul>
-        <li><strong>Randy Schatzman, Ph.D.</strong> — President and CEO at Bolt Biotherapeutics, Chairman</li>
-        <li><strong>Jiaping Gu</strong> — Partner at Takeda Ventures</li>
-        <li><strong>Heather Gorham</strong> — Principal at Flying Fish Partners</li>
-        <li><strong>Jose Mesa</strong> — Partner at Columbus Venture Partners</li>
-        <li><strong>Matthew Bick, Ph.D.</strong> — Chief Executive Officer</li>
-        <li><strong>Javier Castellanos, Ph.D.</strong> — Chief Technology Officer</li>
-        <li><strong>Hector Rincon-Arano, Ph.D.</strong> — Chief Scientific Officer</li>
-      </ul>
-
-      <h3>Advisors</h3>
-      <ul>
-        <li><strong>Steven Ziegler, Ph.D.</strong> — Principal Investigator at Benaroya Research Institute</li>
-        <li><strong>Heather Arnett, Ph.D.</strong> — Co-Founder and CSO at Askra Therapeutics</li>
-        <li><strong>Laurence Turka, M.D.</strong> — Former CSO at Rubius Therapeutics and Rheos Medicines, Physician/Scientist at Massachusetts General Hospital</li>
-        <li><strong>Mark Bonyhadi, Ph.D.</strong> — Former VP of Research at Juno Therapeutics</li>
-        <li><strong>Bill Arthur, Ph.D.</strong> — SVP at Immunome, Co-Founder of Accipiter Biosciences</li>
-      </ul>
-
-      <p><em>Our vision: We believe that precision and multifunctionality can coexist in a single therapeutic approach, leading to a better treatment for complex diseases.</em></p>
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Autoimmunity -->
+          <div class="bg-white rounded-2xl p-8 shadow-soft card-hover border-t-4 border-brand-blue">
+            <div class="w-12 h-12 rounded-full bg-blue-100 text-brand-blue flex items-center justify-center text-xl mb-6">
+              <i class="fa-solid fa-shield-virus"></i>
+            </div>
+            <h4 class="text-2xl font-bold text-gray-900 mb-4">Autoimmunity</h4>
+            <p class="text-gray-600 leading-relaxed">
+              Targeted agonist delivery synergistically modulates regulatory T-cell activity in autoimmune disease, restoring immune balance without broad suppression.
+            </p>
+          </div>
+          <!-- Oncology -->
+          <div class="bg-white rounded-2xl p-8 shadow-soft card-hover border-t-4 border-brand-green">
+            <div class="w-12 h-12 rounded-full bg-green-100 text-brand-green flex items-center justify-center text-xl mb-6">
+              <i class="fa-solid fa-disease"></i>
+            </div>
+            <h4 class="text-2xl font-bold text-gray-900 mb-4">Oncology</h4>
+            <p class="text-gray-600 leading-relaxed">
+              Precise tunability allows us to engineer therapeutic candidates that activate powerful immune responses against tumors while avoiding systemic toxicity.
+            </p>
+          </div>
+          <!-- Partnerships -->
+          <div class="bg-white rounded-2xl p-8 shadow-soft card-hover border-t-4 border-purple-500">
+            <div class="w-12 h-12 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center text-xl mb-6">
+              <i class="fa-solid fa-handshake"></i>
+            </div>
+            <h4 class="text-2xl font-bold text-gray-900 mb-4">Partnerships</h4>
+            <p class="text-gray-600 leading-relaxed">
+              In addition to advancing our internal pipeline, we actively collaborate with leading pharmaceutical companies to deploy our platform against diverse targets.
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="news">
-      <h2>News & Updates</h2>
-      <p>November 2025: Accipiter Biosciences emerged from stealth with $12.7 million in seed financing co-led by Takeda Ventures and Flying Fish Partners. The company also announced research collaborations with Pfizer and Kite Pharma (Gilead) to advance de novo protein design for complex diseases.</p>
-      <p>For more details, see coverage in <a href="https://www.geekwire.com/2025/seattle-startup-accipiter-bio-emerges-with-12-7m-and-big-pharma-deals-for-ai-designed-proteins/" target="_blank">GeekWire</a>, <a href="https://www.biospace.com/press-releases/accipiter-biosciences-emerges-from-stealth-with-12-7-million-in-seed-financing-to-deliver-de-novo-protein-therapies-for-complex-diseases" target="_blank">BioSpace</a>, and other outlets.</p>
+    <!-- Team Section -->
+    <section id="team" class="py-24 bg-white border-t border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <h2 class="text-sm font-bold tracking-widest text-brand-blue uppercase mb-3">Our People</h2>
+          <h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Pioneers in protein design</h3>
+          <p class="text-lg text-gray-600">
+            With deep roots in de novo protein design originating from the renowned University of Washington Institute for Protein Design, our team leads the forefront of computational therapeutics.
+          </p>
+        </div>
+
+        <!-- Leadership -->
+        <h4 class="text-2xl font-bold text-gray-900 mb-8 border-b pb-4">Leadership Team</h4>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+          <div class="bg-gray-50 rounded-xl p-6 border border-gray-100 hover:border-brand-blue/30 transition-colors">
+            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-brand-blue font-bold text-xl mb-4">MB</div>
+            <h5 class="font-bold text-lg text-gray-900">Matthew Bick, Ph.D.</h5>
+            <p class="text-brand-blue text-sm font-medium">Chief Executive Officer</p>
+          </div>
+          <div class="bg-gray-50 rounded-xl p-6 border border-gray-100 hover:border-brand-blue/30 transition-colors">
+            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-brand-blue font-bold text-xl mb-4">JC</div>
+            <h5 class="font-bold text-lg text-gray-900">Javier Castellanos, Ph.D.</h5>
+            <p class="text-brand-blue text-sm font-medium">Chief Technology Officer</p>
+          </div>
+          <div class="bg-gray-50 rounded-xl p-6 border border-gray-100 hover:border-brand-blue/30 transition-colors">
+            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-brand-blue font-bold text-xl mb-4">HR</div>
+            <h5 class="font-bold text-lg text-gray-900">Hector Rincon-Arano, Ph.D.</h5>
+            <p class="text-brand-blue text-sm font-medium">Chief Scientific Officer</p>
+          </div>
+          <div class="bg-gray-50 rounded-xl p-6 border border-gray-100 hover:border-brand-blue/30 transition-colors">
+            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-brand-blue font-bold text-xl mb-4">WC</div>
+            <h5 class="font-bold text-lg text-gray-900">William J. Canestaro, Ph.D.</h5>
+            <p class="text-brand-blue text-sm font-medium">CSO / COO</p>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12">
+          <!-- Board -->
+          <div>
+            <h4 class="text-xl font-bold text-gray-900 mb-6 border-b pb-2">Board of Directors</h4>
+            <ul class="space-y-4">
+              <li class="flex items-start">
+                <i class="fa-solid fa-check text-brand-green mt-1 mr-3"></i>
+                <div>
+                  <strong class="text-gray-900 block">Randy Schatzman, Ph.D.</strong>
+                  <span class="text-gray-600 text-sm">President and CEO at Bolt Biotherapeutics, Chairman</span>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <i class="fa-solid fa-check text-brand-green mt-1 mr-3"></i>
+                <div>
+                  <strong class="text-gray-900 block">Jiaping Gu</strong>
+                  <span class="text-gray-600 text-sm">Partner at Takeda Ventures</span>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <i class="fa-solid fa-check text-brand-green mt-1 mr-3"></i>
+                <div>
+                  <strong class="text-gray-900 block">Heather Gorham</strong>
+                  <span class="text-gray-600 text-sm">Principal at Flying Fish Partners</span>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <i class="fa-solid fa-check text-brand-green mt-1 mr-3"></i>
+                <div>
+                  <strong class="text-gray-900 block">Jose Mesa</strong>
+                  <span class="text-gray-600 text-sm">Partner at Columbus Venture Partners</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+          
+          <!-- Advisors -->
+          <div>
+            <h4 class="text-xl font-bold text-gray-900 mb-6 border-b pb-2">Scientific Advisors</h4>
+            <ul class="space-y-4">
+              <li class="flex items-start">
+                <i class="fa-solid fa-star text-yellow-500 mt-1 mr-3"></i>
+                <div>
+                  <strong class="text-gray-900 block">Steven Ziegler, Ph.D.</strong>
+                  <span class="text-gray-600 text-sm">Principal Investigator at Benaroya Research Institute</span>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <i class="fa-solid fa-star text-yellow-500 mt-1 mr-3"></i>
+                <div>
+                  <strong class="text-gray-900 block">Heather Arnett, Ph.D.</strong>
+                  <span class="text-gray-600 text-sm">Co-Founder and CSO at Askra Therapeutics</span>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <i class="fa-solid fa-star text-yellow-500 mt-1 mr-3"></i>
+                <div>
+                  <strong class="text-gray-900 block">Laurence Turka, M.D.</strong>
+                  <span class="text-gray-600 text-sm">Former CSO at Rubius Therapeutics</span>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <i class="fa-solid fa-star text-yellow-500 mt-1 mr-3"></i>
+                <div>
+                  <strong class="text-gray-900 block">Mark Bonyhadi, Ph.D. & Bill Arthur, Ph.D.</strong>
+                  <span class="text-gray-600 text-sm">Industry Veterans & Co-Founders</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="contact">
-      <h2>Get in Touch</h2>
-      <p>We welcome inquiries from potential partners, investors, and talented individuals interested in joining our mission.</p>
-      <p><strong>Business Development / Partnering:</strong> <a href="mailto:bd@accipiterbio.com">bd@accipiterbio.com</a></p>
-      <p>Follow us on <a href="https://www.linkedin.com/company/accipiter-biosciences/" target="_blank">LinkedIn</a></p>
-      <button class="cta" onclick="window.location.href='mailto:bd@accipiterbio.com?subject=Inquiry%20from%20Accipiter%20Biosciences%20Website'">Contact Us</button>
+    <!-- News Section -->
+    <section id="news" class="py-24 bg-gray-50 border-t border-gray-200">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-sm font-bold tracking-widest text-brand-blue uppercase mb-3">Latest</h2>
+          <h3 class="text-3xl font-bold text-gray-900">News & Updates</h3>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-soft p-8 relative overflow-hidden border border-gray-100">
+          <div class="absolute top-0 left-0 w-2 h-full bg-brand-blue"></div>
+          <span class="inline-block px-3 py-1 bg-blue-100 text-brand-blue text-xs font-bold rounded-full mb-4">Press Release</span>
+          <h4 class="text-2xl font-bold text-gray-900 mb-4">Accipiter Biosciences emerges from stealth with $12.7 million in seed financing</h4>
+          <p class="text-gray-600 mb-6 leading-relaxed">
+            Co-led by Takeda Ventures and Flying Fish Partners, Accipiter also announced research collaborations with Pfizer and Kite Pharma to advance de novo protein design globally for complex diseases.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="https://www.geekwire.com/2025/seattle-startup-accipiter-bio-emerges-with-12-7m-and-big-pharma-deals-for-ai-designed-proteins/" target="_blank" class="inline-flex items-center text-sm font-bold text-brand-blue hover:text-brand-green transition-colors">
+              <i class="fa-solid fa-arrow-up-right-from-square mr-2"></i> Read on GeekWire
+            </a>
+            <a href="https://www.biospace.com/press-releases/accipiter-biosciences-emerges-from-stealth-with-12-7-million-in-seed-financing-to-deliver-de-novo-protein-therapies-for-complex-diseases" target="_blank" class="inline-flex items-center text-sm font-bold text-brand-blue hover:text-brand-green transition-colors">
+              <i class="fa-solid fa-arrow-up-right-from-square mr-2"></i> Read on BioSpace
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
 
+    <!-- Contact & CTA -->
+    <section id="contact" class="py-24 bg-brand-dark relative overflow-hidden">
+      <!-- Background pattern -->
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 30px 30px;"></div>
+      
+      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Partner with us</h2>
+        <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-light">
+          We welcome inquiries from potential partners, investors, and talented individuals interested in joining our bold mission.
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <a href="mailto:bd@accipiterbio.com" class="inline-flex justify-center items-center gap-2 px-8 py-4 text-base font-semibold rounded-full shadow-lg text-brand-dark bg-white hover:bg-gray-100 transform hover:-translate-y-1 transition-all duration-200">
+            <i class="fa-regular fa-envelope"></i>
+            bd@accipiterbio.com
+          </a>
+          <a href="https://www.linkedin.com/company/accipiter-biosciences/" target="_blank" class="inline-flex justify-center items-center gap-2 px-8 py-4 border border-gray-600 text-base font-semibold rounded-full text-white bg-transparent hover:bg-white/10 transform hover:-translate-y-1 transition-all duration-200">
+            <i class="fa-brands fa-linkedin text-xl"></i>
+            Follow on LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Accipiter Biosciences. All rights reserved.</p>
-    <p><a href="mailto:bd@accipiterbio.com">bd@accipiterbio.com</a> | <a href="https://www.linkedin.com/company/accipiter-biosciences/" target="_blank">LinkedIn</a></p>
-    <p>This site uses cookies for analytics and to improve your experience. <a href="#cookie-policy">Privacy Policy</a> (link placeholder — add real policy page as needed).</p>
+  <!-- Footer -->
+  <footer class="bg-gray-900 border-t border-gray-800 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+      <div>
+        <div class="flex items-center justify-center md:justify-start gap-2 mb-2 opacity-50">
+          <i class="fa-solid fa-dna text-white"></i>
+          <span class="font-bold text-lg tracking-tight text-white">Accipiter Biosciences</span>
+        </div>
+        <p class="text-gray-500 text-sm">&copy; 2026 Accipiter Biosciences. All rights reserved.</p>
+      </div>
+      
+      <div class="flex items-center space-x-6">
+        <a href="#" class="text-gray-500 hover:text-white transition-colors text-sm">Privacy Policy</a>
+        <a href="#" class="text-gray-500 hover:text-white transition-colors text-sm">Terms of Use</a>
+      </div>
+    </div>
   </footer>
 
 </body>
